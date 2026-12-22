@@ -12,12 +12,21 @@ CREATE TABLE gericht (
     preis_cent  INTEGER NOT NULL
 );
 
+CREATE TABLE fahrer (
+    fahrer_id  INTEGER PRIMARY KEY,
+    name       TEXT NOT NULL
+);
+
 CREATE TABLE bestellung (
     bestellung_id  INTEGER PRIMARY KEY,
     kunde_id       INTEGER NOT NULL,
+    fahrer_id      INTEGER,
+    art            TEXT NOT NULL CHECK (art IN ('Lieferung', 'Abholung')),
     anbieter       TEXT NOT NULL,
     bestellt_am    TEXT NOT NULL,
-    FOREIGN KEY (kunde_id) REFERENCES kunde(kunde_id)
+    CHECK (art = 'Lieferung' OR fahrer_id IS NULL),
+    FOREIGN KEY (kunde_id) REFERENCES kunde(kunde_id),
+    FOREIGN KEY (fahrer_id) REFERENCES fahrer(fahrer_id)
 );
 
 CREATE TABLE bestellposition (
