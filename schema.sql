@@ -11,3 +11,11 @@ CREATE TABLE gericht (
     name        TEXT NOT NULL,
     preis_cent  INTEGER NOT NULL
 );
+
+CREATE TABLE bestellung (
+    bestellung_id  INTEGER PRIMARY KEY,
+    kunde_id       INTEGER NOT NULL,
+    anbieter       TEXT NOT NULL,
+    bestellt_am    TEXT NOT NULL,
+    FOREIGN KEY (kunde_id) REFERENCES kunde(kunde_id)
+);
